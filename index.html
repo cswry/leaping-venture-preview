@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <title>Leaping Venture — PolyU Computing</title>
+  <meta name="description" content="Meet the researchers and explore projects backed by the Departmental Entrepreneurship Fund at PolyU Computing.">
+  <link rel="icon" href="favicon-32.png">
+  <link rel="preload" as="image" href="swift-hero.png">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="content.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="home.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="dn" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.4Q5 2.7 6.6 3.6l13.3 7.6q1.4.8 0 1.6L6.6 20.4Q5 21.3 5 19.6Z"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="mag" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header id="masthead">
+  <div class="wide mast-inner">
+    <a class="brand" href="#overview" aria-label="Leaping Venture home"><img width="728" height="150" src="polyu-comp-logo.png" alt="PolyU Department of Computing"></a>
+    <nav id="menu" aria-label="Main navigation">
+      <a href="#overview" aria-current="location">Overview</a><a href="#researchers">Researchers</a><a href="#projects">Projects</a><a href="#funding">Funding</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="contact" data-contact>Get in touch <svg aria-hidden="true"><use href="#ne"/></svg></button>
+    <button id="burger" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+  <section id="overview" aria-labelledby="title">
+    <div class="stage-light" aria-hidden="true"></div>
+    <canvas id="strokes" aria-hidden="true"></canvas>
+    <div class="page hero">
+      <div class="intro">
+        <p class="label">Departmental Entrepreneurship Fund</p>
+        <h1 id="title">Leaping <em>Venture</em></h1>
+        <p class="lead">PolyU Computing supports faculty teams as they turn research into products and services that improve lives.</p>
+        <div class="links">
+          <a href="#researchers" class="button">Meet the researchers <svg aria-hidden="true"><use href="#dn"/></svg></a>
+          <a href="#projects" class="text-link">Explore projects <svg aria-hidden="true"><use href="#right"/></svg></a>
+        </div>
+      </div>
+      <div class="sculpture" aria-hidden="true">
+        <div class="light"></div><div class="mirror"></div>
+        <img src="swift-hero.png" alt="" width="1840" height="1640" fetchpriority="high">
+      </div>
+    </div>
+    <div class="page facts">
+      <dl>
+        <div><dt>Current cohort</dt><dd>2026<span>–</span>2029</dd></div>
+        <div><dt>Research teams</dt><dd>13</dd></div>
+        <div><dt>Funding awarded</dt><dd>HK$15M</dd></div>
+      </dl>
+      <a class="scroll" href="#researchers">Scroll to explore <span class="circle"><svg aria-hidden="true"><use href="#dn"/></svg></span></a>
+    </div>
+  </section>
+  <section id="researchers" aria-label="Researchers">
+    <lv-venture-gallery projects></lv-venture-gallery>
+  </section>
+  <section id="projects" class="paper" aria-labelledby="projects-title">
+    <div class="page block">
+      <div class="topline">
+        <div><p class="label">Project directory</p><h2 id="projects-title">Funded <em>projects</em></h2></div>
+        <div class="cohorts" role="group" aria-label="Select project cohort">
+          <button data-year="2026" aria-pressed="true">2026 <sup>13</sup></button>
+          <button data-year="2023" aria-pressed="false">2023 <sup>6</sup></button>
+        </div>
+      </div>
+      <div class="catalogue">
+        <div id="feature"></div>
+        <div class="browse">
+          <div class="browse-tools"><label class="search"><svg aria-hidden="true"><use href="#mag"/></svg><input id="search" type="search" placeholder="Search projects or researchers" aria-label="Search projects or researchers"></label>
+          <div class="pagination">
+            <span role="status" id="count"></span>
+            <button class="circle" id="prev" aria-label="Previous projects"><svg aria-hidden="true"><use href="#right"/></svg></button>
+            <button class="circle" id="next" aria-label="Next projects"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          </div></div>
+          <div id="entries"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="funding" aria-labelledby="funding-title">
+    <div class="page block split">
+      <div class="section-text">
+        <p class="label">The programme</p>
+        <h2 id="funding-title">Research <em>funding</em></h2>
+        <p>Dr. Gong Chen launched Leaping Venture in 2023 to help researchers at PolyU’s Department of Computing bring their work to market.</p>
+        <p>Teams receive up to three years of support. A review panel assesses their progress before each new instalment.</p>
+        <button class="text-link" data-contact>Contact the department <svg aria-hidden="true"><use href="#ne"/></svg></button>
+      </div>
+      <div class="folds">
+        <details open name="fund"><summary>Funding by cohort</summary>
+          <div class="panel">
+            <div class="grant"><strong>2026–2029</strong><span>13 teams</span><b>HK$15M</b></div>
+            <p>Individual awards of HK$600,000, HK$750,000, HK$1.2 million or HK$1.5 million.</p>
+            <div class="grant"><strong>2023–2026</strong><span>6 teams</span><b>HK$4M</b></div>
+            <p>Individual awards of HK$500,000 or HK$1 million.</p>
+          </div>
+        </details>
+        <details name="fund"><summary>Eligibility and application</summary><ol id="steps" class="panel"></ol></details>
+        <details name="fund"><summary>Selection criteria</summary><div class="panel" id="criteria"></div></details>
+        <details name="fund"><summary>Review panel</summary><div class="panel" id="panel"></div></details>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="paper" aria-labelledby="faq-title">
+    <div class="page block split">
+      <div class="section-text"><p class="label">FAQ</p><h2 id="faq-title">Common <em>questions</em></h2></div>
+      <div class="folds" id="questions"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="page">
+    <div class="foot-upper"><a href="#overview" class="word">Leaping <em>Venture</em></a><button class="text-link" data-contact>Get in touch <svg aria-hidden="true"><use href="#ne"/></svg></button></div>
+    <div class="foot-base"><p>Department of Computing<span> · </span>The Hong Kong Polytechnic University</p><a href="#overview" class="text-link">Back to top <svg aria-hidden="true"><use href="#dn"/></svg></a></div>
+  </div>
+</footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="close-wrap"><button class="circle close" aria-label="Close project"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+  <div id="detail-content"></div>
+</dialog>
+<dialog id="contact" aria-labelledby="contact-title">
+  <div class="close-wrap"><button class="circle close" aria-label="Close contact"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
+  <div class="dialog-copy"><p class="label">Programme enquiries</p>
+    <h2 id="contact-title">Get in <em>touch</em></h2>
+    <p>For questions about Leaping Venture, contact Prof. Fiona Yan Liu at the Department of Computing.</p>
+    <p><a class="text-link address" href="mailto:yan.liu@polyu.edu.hk?subject=Leaping%20Venture%202026">yan.liu@polyu.edu.hk <svg aria-hidden="true"><use href="#ne"/></svg></a></p>
+    <button class="button" id="copy-mail">Copy email address</button><span id="copied" role="status"></span>
+  </div>
+</dialog>
+</body></html>
