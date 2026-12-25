@@ -17,10 +17,10 @@
     ['allen-au',        'Allen Man Ho Au',   'Privacy Wallet',        null],
     ['peter-ng',        'Peter Ng',          'PEOP-CARE',             null],
     ['wenjie-li',       'Wenjie Li',         'BONNEI',                66.72],
-    ['haoyang-li',      'Haoyang Li',        'NexusAlpha',            null],
+    ['haoyang-li',      'Haoyang Li',        'NexusAlpha',           49.72],
     ['xiangmeng-wang',  'Xiangmeng Wang',    'Execution Assurance',   null],
     ['yongqi-li',       'Yongqi Li',         'MedImage Foundry',      59.52],
-    ['changmeng-zheng', 'Changmeng Zheng',   'Forgent',               null],
+    ['changmeng-zheng', 'Changmeng Zheng',   'Forgent',              62.04],
   ].map(([id,name,project,seconds]) => ({
     id, name, project,
     image: asset('portrait-'+id+'.jpg'),
