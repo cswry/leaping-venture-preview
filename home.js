@@ -3,11 +3,7 @@
 const $=q=>document.querySelector(q);
 const $$=q=>Array.from(document.querySelectorAll(q));
 const gallery=$('lv-venture-gallery');
-const {teams,steps,criteria,faq,contact,internalPanel}=window.LV_CONTENT;
-const compact=matchMedia('(max-width:760px)');
 const portrait=matchMedia('(max-width:760px), (max-width:1050px) and (max-aspect-ratio: 9/10)');
-const icon=s=>'<svg aria-hidden="true"><use href="#'+s+'"/></svg>';
-const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const nav=$$('#menu a');
 const burger=$('#burger');
 function menu(open){
@@ -110,123 +106,39 @@ function engrave(){
 const layout=new ResizeObserver(engrave);
 layout.observe(canvas);layout.observe($('.sculpture'));
 
-// All links between gallery, projects and films use the PI's stable id, never the display name.
-const detail=$('#detail'), contactBox=$('#contact');
-const findTeam=id=>teams.find(t=>t.id===id);
+const contactBox=$('#contact');
 function syncDialogs(){
-  const external=detail.open||contactBox.open;
-  document.body.classList.toggle('locked',external||gallery.player.open||gallery.directory.open);
-  gallery.exposedDialog=external;
+  const open=contactBox.open||gallery.player.open||gallery.directory.open;
+  document.body.classList.toggle('locked',open);
+  gallery.exposedDialog=contactBox.open;
   gallery.wake();
 }
-for(const dialog of [detail,contactBox]){
-  dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('click',e=>{
-    if(e.target!==dialog)return;
-    const b=dialog.getBoundingClientRect();
-    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close();
-  });
-  dialog.addEventListener('close',syncDialogs);
-}
 const modalWatch=new MutationObserver(syncDialogs);
-for(const d of [gallery.player,gallery.directory,detail,contactBox])modalWatch.observe(d,{attributes:true,attributeFilter:['open']});
-for(const button of $$('[data-contact]'))button.addEventListener('click',()=>{
-  $('#copied').textContent='';contactBox.showModal();syncDialogs();
+for(const dialog of [gallery.player,gallery.directory,contactBox]){
+  modalWatch.observe(dialog,{attributes:true,attributeFilter:['open']});
+}
+contactBox.querySelector('.close').addEventListener('click',()=>contactBox.close());
+contactBox.addEventListener('click',e=>{
+  if(e.target!==contactBox)return;
+  const b=contactBox.getBoundingClientRect();
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)contactBox.close();
+});
+$('[data-contact]').addEventListener('click',()=>{
+  $('#copied').textContent='';
+  contactBox.showModal();
 });
 $('#copy-mail').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(contact);$('#copied').textContent='Copied';}
-  catch{const range=document.createRange();range.selectNodeContents($('.address'));
-    const selection=getSelection();selection.removeAllRanges();selection.addRange(range);
-    $('#copied').textContent=document.execCommand('copy')?'Copied':'Email selected';}
-});
-const photo=t=>'<img loading="lazy" src="project-'+t.slug+'.webp" alt="">';
-const eyebrow=t=>'<p class="category">'+t.year+' cohort <span></span> '+escape(t.category)+'</p>';
-function filmButton(t,inside){
-  const film=gallery.filmFor(t.id);
-  if(!film)return '';
-  return '<button class="'+(inside?'button':'text-link')+'" data-video="'+t.id+'">'+icon('play')+(inside?'Watch introduction · '+film.time:'Watch introduction')+'</button>';
-}
-function project(t){
-  if(!t)return;
-  const film=gallery.filmFor(t.id);
-  const nameNote=film&&film.title!==t.name?'<p>Film title · <em>'+escape(film.title)+'</em></p>':'';
-  const portrait=t.year===2026?'<img class="pi" alt="" src="portrait-'+t.id+'.jpg">':'';
-  const value=t.amount?'<div class="grant-value"><span>Funding</span>HK$'+t.amount.toLocaleString('en-US')+'</div>':'';
-  const byline='<div class="byline">'+portrait+'<div><span>Project lead</span>'+escape(t.pi)+'</div>'+value+'</div>';
-  $('#detail-content').innerHTML='<div class="dossier-media">'+photo(t)+byline+'</div>'+
-    '<div class="dialog-copy">'+eyebrow(t)+'<h2 id="detail-title">'+escape(t.name)+'</h2>'+
-    '<p>'+escape(t.summary)+' '+escape(t.description)+'</p>'+nameNote+
-    '<div class="related">'+filmButton(t,true)+'<a class="text-link" target="_blank" rel="noopener" href="'+escape(t.url)+'">Official project page '+icon('ne')+'</a></div></div>';
-  detail.showModal();detail.scrollTop=0;syncDialogs();
-}
-gallery.addEventListener('lv-project',e=>project(findTeam(e.detail.id)));
-document.addEventListener('click',e=>{
-  const play=e.target.closest('[data-video]'), info=e.target.closest('[data-project]');
-  if(play){detail.close();syncDialogs();gallery.playById(play.dataset.video);}
-  if(info)project(findTeam(info.dataset.project));
-});
-let year=2026,page=0,current,hover;
-const pageSize=5;
-const entries=$('#entries'),feature=$('#feature'),search=$('#search');
-function select(t){
-  clearTimeout(hover);
-  current=t;
-  for(const row of $$('.entry'))row.setAttribute('aria-pressed',String(row.dataset.id===t?.id));
-  if(!t){feature.replaceChildren();return;}
-  feature.innerHTML='<button class="photo" data-project="'+t.id+'" aria-label="View '+escape(t.name)+'">'+photo(t)+'</button>'+
-    eyebrow(t)+'<h3>'+escape(t.name)+'</h3><p>'+escape(t.summary)+'</p><div class="related">'+
-    '<button class="text-link" data-project="'+t.id+'">View project '+icon('ne')+'</button>'+filmButton(t,false)+'</div>';
-}
-function placeControls(){
-  const pager=$('.pagination');
-  if(compact.matches){$('.browse').append(pager);}
-  else $('.browse-tools').append(pager);
-}
-placeControls();compact.addEventListener('change',placeControls);
-function list(){
-  const q=search.value.toLowerCase().trim().split(/\s+/);
-  const pool=teams.filter(t=>t.year===year);
-  const filtered=pool.filter(t=>q.every(term=>[t.name,t.pi,t.category,gallery.filmFor(t.id)?.title].join(' ').toLowerCase().includes(term)));
-  const start=page*pageSize, slice=filtered.slice(start,start+pageSize);
-  clearTimeout(hover);
-  entries.replaceChildren();
-  for(const t of slice){
-    const row=document.createElement('button');
-    row.className='entry';row.dataset.id=t.id;
-    row.innerHTML='<span class="num">'+String(pool.indexOf(t)+1).padStart(2,'0')+'</span><span><b>'+escape(t.name)+'</b><small>'+escape(t.pi)+'</small></span>'+icon('ne');
-    row.setAttribute('aria-label','View '+t.name+' by '+t.pi);
-    row.addEventListener('click',()=>{select(t);project(t);});
-    row.addEventListener('pointerenter',e=>{
-      if(compact.matches||e.pointerType!=='mouse'||t===current)return;
-      const preview=new Image();
-      preview.src='project-'+t.slug+'.webp';
-      hover=setTimeout(()=>select(t),100);
-    });
-    row.addEventListener('pointerleave',()=>clearTimeout(hover));
-    row.addEventListener('focus',()=>{if(!compact.matches&&t!==current)select(t);});
-    entries.append(row);
+  const address=contactBox.querySelector('.address');
+  try{
+    await navigator.clipboard.writeText(address.textContent.trim());
+    $('#copied').textContent='Copied';
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents(address);
+    const selection=getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $('#copied').textContent=document.execCommand('copy')?'Copied':'Email selected';
   }
-  if(!slice.length)entries.innerHTML='<p>No matches in '+year+'. <button class="text-link" id="clear">Clear search</button></p>';
-  $('#prev').disabled=page===0;
-  $('#next').disabled=start+pageSize>=filtered.length;
-  $('#count').textContent=(slice.length?(start+1)+'–'+(start+slice.length)+' of ':'')+filtered.length;
-  const unit=filtered.length===1?' project':' projects';
-  $('#count').setAttribute('aria-label',$('#count').textContent+unit);
-  $('#count').dataset.unit=unit;
-  select(slice[0]);
-}
-for(const btn of $$('[data-year]'))btn.addEventListener('click',()=>{
-  year=Number(btn.dataset.year);
-  for(const b of $$('[data-year]'))b.setAttribute('aria-pressed',String(btn===b));
-  page=0;search.value='';list();
 });
-search.addEventListener('input',()=>{page=0;list()});
-entries.addEventListener('click',e=>{if(e.target.id==='clear'){search.value='';list();search.focus()}});
-$('#prev').addEventListener('click',()=>{page--;list()});
-$('#next').addEventListener('click',()=>{page++;list()});
-list();
-$('#steps').innerHTML=steps.map(s=>'<li><strong>'+escape(s.title)+'</strong>'+escape(s.description)+'</li>').join('');
-$('#criteria').innerHTML=criteria.map(s=>'<div class="criterion"><span>'+escape(s.name)+'</span><strong>'+s.weight+'%</strong></div>').join('');
-$('#panel').innerHTML='<p>The 2026 internal panel includes '+escape(internalPanel)+'.</p><p>External experts from industry and investment also assess the proposals.</p>';
-$('#questions').innerHTML=faq.map(({q,a})=>'<details><summary>'+escape(q)+'</summary><p class="panel">'+escape(a)+'</p></details>').join('');
 })();
